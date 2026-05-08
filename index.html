@@ -2,470 +2,502 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
-<title>Shubh Boda – Full Stack Developer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shubh Boda | Full Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
-
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --ink:       #0f1117;
-  --ink-soft:  #3a3f4b;
-  --ink-mute:  #6b7280;
-  --accent:    #0e6cf5;
-  --accent2:   #00c2a8;
-  --line:      #e2e5eb;
-  --bg:        #ffffff;
-  --tag-bg:    #f0f4ff;
-  --tag-bd:    #c7d6fc;
-  --mono:      'DM Mono', monospace;
-  --sans:      'DM Sans', sans-serif;
+  --navy:      #1e1b4b;
+  --navy-mid:  #312e81;
+  --accent:    #4f46e5;
+  --gold:      #d97706;
+  --text:      #1e293b;
+  --text-2:    #374151;
+  --text-3:    #6b7280;
+  --border:    #e0e7ff;
+  --bg-side:   #f5f3ff;
+  --bg-tag:    #ede9fe;
+  --white:     #ffffff;
 }
 
 body {
-  font-family: var(--sans);
-  background: #d4d8df;
-  color: var(--ink);
+  font-family: 'Inter', 'Calibri', sans-serif;
+  background: #dde3ec;
+  color: var(--text);
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
 
-/* ── PAGE ── */
-.cv {
+/* ─── PAGE WRAPPER ─── */
+.page {
   width: 210mm;
-  height: 297mm;
-  background: var(--bg);
-  margin: 24px auto;
-  display: grid;
-  grid-template-columns: 6px 1fr 0.82fr;
-  grid-template-rows: auto 1fr;
-  box-shadow: 0 8px 40px rgba(0,0,0,0.18);
+  min-height: 297mm;
+  background: var(--white);
+  margin: 28px auto;
+  box-shadow: 0 4px 32px rgba(15,37,87,0.18);
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
+}
+
+/* ─── HEADER ─── */
+.hdr {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+  padding: 26px 30px 22px 30px;
   position: relative;
 }
-
-/* Left accent stripe */
-.stripe {
-  grid-row: 1 / 3;
-  grid-column: 1;
-  background: linear-gradient(180deg, var(--accent) 0%, var(--accent2) 100%);
+.hdr::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--accent), var(--gold));
 }
 
-/* ── HEADER ── */
-.cv-header {
-  grid-column: 2 / 4;
-  padding: 28px 28px 18px 24px;
-  border-bottom: 1.5px solid var(--line);
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 16px;
-}
-
-.hd-left h1 {
-  font-size: 30px;
+.hdr-name {
+  font-size: 32px;
   font-weight: 700;
-  letter-spacing: -0.5px;
-  color: var(--ink);
+  color: var(--white);
+  letter-spacing: -0.3px;
   line-height: 1;
-  margin-bottom: 4px;
 }
-
-.hd-left .role {
+.hdr-title {
+  margin-top: 5px;
   font-size: 11.5px;
   font-weight: 500;
-  color: var(--accent);
+  color: #93c5fd;
   letter-spacing: 0.6px;
   text-transform: uppercase;
-  margin-bottom: 10px;
 }
-
-.contacts {
+.hdr-contacts {
+  margin-top: 14px;
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 20px;
+  gap: 6px 22px;
 }
-.contacts span {
-  font-size: 10.5px;
-  color: var(--ink-soft);
+.hdr-contacts span {
+  font-size: 11px;
+  color: #bfdbfe;
+  font-weight: 400;
   display: flex;
   align-items: center;
-  gap: 4px;
-  font-family: var(--mono);
+  gap: 5px;
 }
-.contacts a { color: var(--accent); text-decoration: none; }
+.hdr-contacts span::before {
+  content: attr(data-icon);
+  font-style: normal;
+}
+.hdr-contacts a { color: #93c5fd; text-decoration: none; }
 
-.hd-right {
-  text-align: right;
-  flex-shrink: 0;
-}
-.edu-badge {
-  background: var(--tag-bg);
-  border: 1px solid var(--tag-bd);
-  border-radius: 8px;
-  padding: 8px 14px;
-  display: inline-block;
-}
-.edu-badge .deg { font-size: 11px; font-weight: 600; color: var(--ink); }
-.edu-badge .uni { font-size: 10.5px; color: var(--accent); font-weight: 500; }
-.edu-badge .yr  { font-size: 10px; color: var(--ink-mute); font-family: var(--mono); margin-top: 2px; }
 
-/* ── BODY COLUMNS ── */
-.col-main {
-  grid-column: 2;
-  padding: 18px 20px 18px 24px;
-  border-right: 1.5px solid var(--line);
-}
-.col-side {
-  grid-column: 3;
-  padding: 18px 28px 18px 18px;
-  background: #fafbfd;
+/* ─── BODY ─── */
+.body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 195px;
 }
 
-/* ── SECTION TITLE ── */
-.sec {
-  margin-bottom: 14px;
+/* ─── MAIN COLUMN ─── */
+.main {
+  padding: 20px 22px 20px 30px;
+  border-right: 1px solid var(--border);
 }
-.sec-head {
-  font-size: 9.5px;
+
+/* ─── SIDEBAR ─── */
+.side {
+  padding: 20px 18px 20px 16px;
+  background: var(--bg-side);
+}
+
+/* ─── SECTION HEADING ─── */
+.sec-title {
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 1.8px;
   text-transform: uppercase;
   color: var(--accent);
-  font-family: var(--mono);
   display: flex;
   align-items: center;
   gap: 8px;
   margin-bottom: 10px;
 }
-.sec-head::after {
+.sec-title::after {
   content: '';
   flex: 1;
-  height: 1px;
-  background: var(--line);
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--border) 100%);
+  border-radius: 2px;
 }
+.main-sec  { margin-bottom: 16px; }
+.side-sec  { margin-bottom: 14px; }
 
-/* ── SUMMARY ── */
+/* ─── SUMMARY ─── */
 .summary {
-  font-size: 10.5px;
-  line-height: 1.6;
-  color: var(--ink-soft);
-  border-left: 3px solid var(--accent2);
+  font-size: 11px;
+  line-height: 1.65;
+  color: var(--text-2);
+  border-left: 3px solid var(--gold);
   padding-left: 10px;
 }
 
-/* ── EXPERIENCE ── */
-.job { margin-bottom: 12px; }
-.job-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1px; }
-.job-title { font-size: 12px; font-weight: 700; color: var(--ink); }
-.job-date {
-  font-size: 9.5px;
-  color: var(--ink-mute);
-  font-family: var(--mono);
-  background: #f3f4f6;
-  padding: 1px 6px;
-  border-radius: 4px;
-  white-space: nowrap;
+/* ─── EXPERIENCE ─── */
+.job { margin-bottom: 11px; }
+.job + .job { padding-top: 10px; border-top: 1px dashed var(--border); }
+
+.job-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
 }
-.job-company { font-size: 10.5px; font-weight: 600; color: var(--accent); margin-bottom: 2px; }
-.job-loc { font-size: 9.5px; color: var(--ink-mute); font-family: var(--mono); }
-.job-bullets { padding-left: 12px; margin-top: 4px; }
+.job-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+}
+.job-date {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--white);
+  background: var(--accent);
+  padding: 1px 7px;
+  border-radius: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.job-org {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 2px;
+}
+.job-loc {
+  font-size: 10px;
+  color: var(--text-3);
+  margin-top: 0px;
+  margin-bottom: 3px;
+}
+.job-bullets {
+  padding-left: 14px;
+  margin-top: 4px;
+}
 .job-bullets li {
   font-size: 10.5px;
-  color: var(--ink-soft);
-  line-height: 1.5;
+  color: var(--text-2);
+  line-height: 1.55;
   margin-bottom: 2px;
-  position: relative;
 }
-.job-bullets li::marker { color: var(--accent2); }
+.job-bullets li::marker { color: var(--gold); }
 
-.job-divider {
-  border: none;
-  border-top: 1px dashed var(--line);
-  margin: 10px 0;
+/* ─── EDUCATION ─── */
+.edu-box {
+  background: linear-gradient(135deg, #eff6ff, #dbeafe);
+  border: 1px solid #bfdbfe;
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: 10px 12px;
 }
+.edu-deg { font-size: 11.5px; font-weight: 700; color: var(--text); }
+.edu-uni { font-size: 11px; font-weight: 600; color: var(--accent); margin-top: 2px; }
+.edu-meta { font-size: 10px; color: var(--text-3); margin-top: 2px; }
 
-/* ── SKILLS ── */
-.skill-group { margin-bottom: 10px; }
-.skill-label {
-  font-size: 9.5px;
-  font-weight: 600;
-  color: var(--ink-mute);
-  letter-spacing: 0.8px;
+/* ─── SKILLS (SIDEBAR) ─── */
+.skill-cat {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
   text-transform: uppercase;
-  font-family: var(--mono);
+  color: var(--text-3);
   margin-bottom: 5px;
+  margin-top: 9px;
 }
+.skill-cat:first-of-type { margin-top: 0; }
 .tags { display: flex; flex-wrap: wrap; gap: 4px; }
 .tag {
-  font-size: 10px;
-  padding: 2px 8px;
-  border-radius: 4px;
+  font-size: 9.5px;
   font-weight: 500;
-  border: 1px solid var(--tag-bd);
-  background: var(--tag-bg);
-  color: var(--ink-soft);
+  color: var(--navy);
+  background: var(--bg-tag);
+  border: 1px solid #c3d0e8;
+  border-radius: 4px;
+  padding: 2px 7px;
 }
-.tag.green  { background:#f0fdf4; border-color:#86efac; color:#166534; }
-.tag.teal   { background:#f0fdfa; border-color:#5eead4; color:#0f766e; }
-.tag.orange { background:#fff7ed; border-color:#fdba74; color:#9a3412; }
-.tag.purple { background:#faf5ff; border-color:#d8b4fe; color:#6b21a8; }
-.tag.pink   { background:#fdf2f8; border-color:#f0abfc; color:#86198f; }
 
-/* ── ACHIEVEMENTS ── */
-.ach { margin-bottom: 10px; display: flex; gap: 8px; align-items: flex-start; }
-.ach-dot {
-  width: 22px; height: 22px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent), var(--accent2));
-  display: flex; align-items: center; justify-content: center;
-  font-size: 11px; flex-shrink: 0; margin-top: 1px;
+/* ─── HIGHLIGHTS ─── */
+.hl-item {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin-bottom: 8px;
 }
-.ach-body {}
-.ach-title { font-size: 11px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
-.ach-desc  { font-size: 10px; color: var(--ink-mute); line-height: 1.5; }
-.ach-sep { border:none; border-top:1px dashed var(--line); margin: 8px 0; }
+.hl-bar {
+  width: 3px;
+  min-height: 36px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--accent), var(--gold));
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.hl-title { font-size: 10.5px; font-weight: 700; color: var(--text); }
+.hl-desc  { font-size: 9.5px; color: var(--text-3); line-height: 1.4; margin-top: 1px; }
 
-/* ── LANGUAGES ── */
-.lang-row { display:flex; justify-content:space-between; align-items:center; padding:4px 0; border-bottom:1px solid var(--line); }
-.lang-name { font-size:11px; font-weight:600; color:var(--ink); }
-.lang-level { font-size:9.5px; color:var(--ink-mute); font-family:var(--mono); }
-.lang-pips { display:flex; gap:3px; }
-.pip { width:8px; height:8px; border-radius:50%; background:linear-gradient(135deg, var(--accent), var(--accent2)); }
+/* ─── LANGUAGES ─── */
+.lang-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 10.5px;
+}
+.lang-item:last-child { border-bottom: none; }
+.lang-name { font-weight: 600; color: var(--text); }
+.lang-lvl  { font-size: 9.5px; color: var(--text-3); }
+.dots { display: flex; gap: 3px; }
+.dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
 
+/* ─── PRINT ─── */
 @media print {
-  body { background: white; }
-  .cv { margin:0; box-shadow:none; width:100%; height:297mm; }
+  body { background: white; padding: 0; }
+  .page {
+    margin: 0; box-shadow: none;
+    width: 210mm; min-height: 297mm;
+  }
 }
 </style>
 </head>
 <body>
-<div class="cv">
+<div class="page">
 
-  <!-- GRADIENT STRIPE -->
-  <div class="stripe"></div>
-
-  <!-- ── HEADER ── -->
-  <header class="cv-header">
-    <div class="hd-left">
-      <h1>Shubh Boda</h1>
-      <div class="role">Full Stack Developer &nbsp;·&nbsp; AI Integration Specialist &nbsp;·&nbsp; Software Engineer</div>
-      <div class="contacts">
-        <span>📞 +91-6354823011</span>
-        <span>✉ shubhboda@gmail.com</span>
-        <span>🔗 <a href="https://linkedin.com/in/shubh-boda-9292822b7">linkedin.com/in/shubh-boda-9292822b7</a></span>
-        <span>📍 Vadodara, Gujarat, India</span>
-      </div>
-    </div>
-    <div class="hd-right">
-      <div class="edu-badge">
-        <div class="deg">B.Tech – Computer Science</div>
-        <div class="uni">Parul University</div>
-        <div class="yr">08/2023 – 05/2027 &nbsp;·&nbsp; Vadodara</div>
-      </div>
+  <!-- ══ HEADER ══ -->
+  <header class="hdr">
+    <div class="hdr-name">Shubh Boda</div>
+    <div class="hdr-title">Full Stack Developer &nbsp;·&nbsp; Software Engineer &nbsp;·&nbsp; 6+ Months Experience</div>
+    <div class="hdr-contacts">
+      <span>+91-6354823011</span>
+      <span>shubhboda@gmail.com</span>
+      <span>Vadodara, Gujarat, India</span>
+      <span><a href="https://linkedin.com/in/shubh-boda-9292822b7">linkedin.com/in/shubh-boda-9292822b7</a></span>
     </div>
   </header>
 
-  <!-- ── MAIN COLUMN ── -->
-  <main class="col-main">
+  <!-- ══ BODY ══ -->
+  <div class="body">
 
-    <!-- SUMMARY -->
-    <div class="sec">
-      <div class="sec-head">Profile</div>
-      <p class="summary">Passionate Full Stack Developer skilled in React.js, Node.js, PostgreSQL &amp; Supabase. Proven experience shipping AI-integrated products — from voice-based apps to interview automation platforms. Founded a tech startup, led cross-functional teams, and consistently delivered production-ready solutions for real-world clients.</p>
-    </div>
+    <!-- ── MAIN ── -->
+    <main class="main">
 
-    <!-- EXPERIENCE -->
-    <div class="sec">
-      <div class="sec-head">Experience</div>
-
-      <div class="job">
-        <div class="job-top">
-          <div class="job-title">Chief Executive Officer &amp; Founder</div>
-          <div class="job-date">01/2024 – Present</div>
-        </div>
-        <div class="job-company">Forcore IT</div>
-        <div class="job-loc">📍 Vadodara, Gujarat</div>
-        <ul class="job-bullets">
-          <li>Founded AI-powered web dev startup — delivered 10+ production-grade client projects</li>
-          <li>Architected full-stack apps with React.js, Node.js, TypeScript &amp; REST APIs</li>
-          <li>Integrated OpenAI &amp; Google Gemini APIs enabling intelligent automation workflows</li>
-          <li>Led cloud deployment on AWS EC2/S3 &amp; Vercel with CI/CD pipelines</li>
-        </ul>
+      <!-- SUMMARY -->
+      <div class="main-sec">
+        <div class="sec-title">Professional Summary</div>
+        <p class="summary">
+          Results-driven Full Stack Developer with hands-on experience building production-grade web applications and AI-enabled software products. Proficient in React.js, Node.js, TypeScript, PostgreSQL, REST APIs, and cloud deployment. Founded and led a software startup, delivered 10+ client projects end-to-end, and improved workflow efficiency through AI API integrations and automation.
+        </p>
       </div>
 
-      <hr class="job-divider"/>
+      <!-- EXPERIENCE -->
+      <div class="main-sec">
+        <div class="sec-title">Professional Experience</div>
 
-      <div class="job">
-        <div class="job-top">
-          <div class="job-title">Full Stack AI Developer</div>
-          <div class="job-date">03/2026 – 07/2026</div>
+        <div class="job">
+          <div class="job-row">
+            <div class="job-title">Chief Executive Officer &amp; Founder</div>
+            <div class="job-date">Jan 2024 – Present</div>
+          </div>
+          <div class="job-org">Forcore IT</div>
+          <div class="job-loc">Vadodara, Gujarat, India</div>
+          <ul class="job-bullets">
+            <li>Founded and scaled an AI-focused web development startup, delivering 10+ production-ready client projects.</li>
+            <li>Designed full stack applications using React.js, Node.js, TypeScript, and RESTful APIs.</li>
+            <li>Integrated OpenAI and Google Gemini APIs to build intelligent automation and AI-assisted workflows.</li>
+            <li>Managed cloud deployment on AWS EC2, AWS S3, and Vercel with CI/CD best practices.</li>
+          </ul>
         </div>
-        <div class="job-company">Akagai</div>
-        <div class="job-loc">📍 Vadodara, Gujarat</div>
-        <ul class="job-bullets">
-          <li>Built AI voice-based meal tracking app using speech recognition &amp; NLP</li>
-          <li>Designed admin dashboard (React.js + Node.js); optimized PostgreSQL for scale</li>
-        </ul>
+
+        <div class="job">
+          <div class="job-row">
+            <div class="job-title">Full Stack AI Developer</div>
+            <div class="job-date">Mar 2026 – Present</div>
+          </div>
+          <div class="job-org">Akagai</div>
+          <div class="job-loc">Vadodara, Gujarat, India</div>
+          <ul class="job-bullets">
+            <li>Built an AI voice-based meal tracking app using speech recognition and NLP pipelines.</li>
+            <li>Developed React.js + Node.js admin dashboard and optimized PostgreSQL query performance.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job-row">
+            <div class="job-title">Software Engineering Intern</div>
+            <div class="job-date">Jan 2026 – Jun 2026</div>
+          </div>
+          <div class="job-org">VTS – Learn, Grow &amp; Build Your Future</div>
+          <div class="job-loc">Vadodara, Gujarat, India</div>
+          <ul class="job-bullets">
+            <li>Built an AI interview generation and candidate evaluation platform using OpenAI API.</li>
+            <li>Automated workflows via n8n and REST APIs, reducing manual effort by 50%.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job-row">
+            <div class="job-title">Frontend Developer Intern</div>
+            <div class="job-date">Jan 2026 – May 2026</div>
+          </div>
+          <div class="job-org">Dutos Learning</div>
+          <div class="job-loc">Vadodara, Gujarat, India</div>
+          <ul class="job-bullets">
+            <li>Developed reusable React.js components for an online Learning Management System (LMS).</li>
+            <li>Enhanced Core Web Vitals via lazy loading, bundle splitting, and performance optimization.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job-row">
+            <div class="job-title">Digital Marketing Lead</div>
+            <div class="job-date">Nov 2025 – Jan 2026</div>
+          </div>
+          <div class="job-org">VTS – Learn, Grow &amp; Build Your Future</div>
+          <div class="job-loc">Vadodara, Gujarat, India</div>
+          <ul class="job-bullets">
+            <li>Managed Meta Ads and Google Ads campaigns for lead generation and audience growth.</li>
+            <li>Applied AI-assisted targeting and analytics to improve conversion rates and ad ROI.</li>
+          </ul>
+        </div>
       </div>
 
-      <hr class="job-divider"/>
-
-      <div class="job">
-        <div class="job-top">
-          <div class="job-title">Software Engineering Intern</div>
-          <div class="job-date">01/2026 – 06/2026</div>
+      <!-- EDUCATION -->
+      <div class="main-sec">
+        <div class="sec-title">Education</div>
+        <div class="edu-box">
+          <div class="edu-deg">Bachelor of Technology – Computer Science</div>
+          <div class="edu-uni">Parul University</div>
+          <div class="edu-meta">Vadodara, Gujarat, India &nbsp;·&nbsp; Aug 2023 – May 2027</div>
         </div>
-        <div class="job-company">VTS | Learn, Grow &amp; Build Your Future</div>
-        <div class="job-loc">📍 Vadodara, Gujarat</div>
-        <ul class="job-bullets">
-          <li>Built AI interview generation &amp; evaluation platform using OpenAI API</li>
-          <li>Automated workflows with n8n &amp; REST APIs — cut manual effort by 50%</li>
-        </ul>
       </div>
 
-      <hr class="job-divider"/>
+    </main>
 
-      <div class="job">
-        <div class="job-top">
-          <div class="job-title">Frontend Developer Intern</div>
-          <div class="job-date">01/2026 – 05/2026</div>
-        </div>
-        <div class="job-company">Dutos Learning</div>
-        <div class="job-loc">📍 Vadodara, Gujarat</div>
-        <ul class="job-bullets">
-          <li>Built pixel-perfect React.js components for an online LMS platform</li>
-          <li>Improved Core Web Vitals via lazy loading &amp; JS bundle optimization</li>
-        </ul>
-      </div>
+    <!-- ── SIDEBAR ── -->
+    <aside class="side">
 
-      <hr class="job-divider"/>
+      <!-- SKILLS -->
+      <div class="side-sec">
+        <div class="sec-title">Technical Skills</div>
 
-      <div class="job">
-        <div class="job-top">
-          <div class="job-title">Digital Marketing Lead</div>
-          <div class="job-date">11/2025 – 01/2026</div>
-        </div>
-        <div class="job-company">VTS | Learn, Grow &amp; Build Your Future</div>
-        <div class="job-loc">📍 Vadodara, India</div>
-        <ul class="job-bullets">
-          <li>Managed Meta Ads &amp; Google Ads campaigns for audience growth &amp; lead generation</li>
-          <li>Boosted conversions using AI-powered marketing strategies &amp; analytics</li>
-        </ul>
-      </div>
-
-    </div>
-  </main>
-
-  <!-- ── SIDE COLUMN ── -->
-  <aside class="col-side">
-
-    <!-- SKILLS -->
-    <div class="sec">
-      <div class="sec-head">Skills</div>
-
-      <div class="skill-group">
-        <div class="skill-label">Frontend</div>
+        <div class="skill-cat">Frontend</div>
         <div class="tags">
-          <span class="tag">HTML5</span>
-          <span class="tag">CSS3</span>
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
           <span class="tag">JavaScript</span>
           <span class="tag">React.js</span>
         </div>
-      </div>
 
-      <div class="skill-group">
-        <div class="skill-label">Backend</div>
+        <div class="skill-cat">Backend</div>
         <div class="tags">
-          <span class="tag green">Node.js</span>
+          <span class="tag">Node.js</span>
         </div>
-      </div>
 
-      <div class="skill-group">
-        <div class="skill-label">Languages &amp; DSA</div>
+        <div class="skill-cat">Database &amp; Cloud</div>
         <div class="tags">
-          <span class="tag orange">Java</span>
-          <span class="tag orange">DSA</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">Supabase</span>
         </div>
-      </div>
 
-      <div class="skill-group">
-        <div class="skill-label">Infra &amp; Tools</div>
+        <div class="skill-cat">AI &amp; Automation</div>
         <div class="tags">
-          <span class="tag teal">Supabase</span>
-          <span class="tag teal">Vercel</span>
-          <span class="tag teal">Git</span>
-          <span class="tag teal">Postman</span>
+          <span class="tag">OpenAI API</span>
+          <span class="tag">Gemini API</span>
         </div>
-      </div>
 
-      <div class="skill-group">
-        <div class="skill-label">AI Programming</div>
+        <div class="skill-cat">Tools</div>
         <div class="tags">
-          <span class="tag purple">AI API Integration</span>
-          <span class="tag purple">OpenAI API</span>
+          <span class="tag">Git</span>
+          <span class="tag">Vercel</span>
         </div>
-      </div>
 
-      <div class="skill-group">
-        <div class="skill-label">Marketing</div>
+        <div class="skill-cat">Programming</div>
         <div class="tags">
-          <span class="tag pink">Meta Ads</span>
-          <span class="tag pink">Google Ads</span>
-          <span class="tag pink">Lead Gen</span>
+          <span class="tag">Java</span>
+          <span class="tag">DSA</span>
         </div>
       </div>
-    </div>
 
-    <!-- KEY ACHIEVEMENTS -->
-    <div class="sec">
-      <div class="sec-head">Highlights</div>
+      <!-- HIGHLIGHTS -->
+      <div class="side-sec">
+        <div class="sec-title">Highlights</div>
 
-      <div class="ach">
-        <div class="ach-dot">💎</div>
-        <div class="ach-body">
-          <div class="ach-title">6+ Months Industry Experience</div>
-          <div class="ach-desc">Across Full-Stack Dev, AI Integration &amp; Digital Marketing — real clients, real impact.</div>
+        <div class="hl-item">
+          <div class="hl-bar"></div>
+          <div>
+            <div class="hl-title">Startup Founder</div>
+            <div class="hl-desc">Led Forcore IT from inception, delivering 10+ client products.</div>
+          </div>
+        </div>
+
+        <div class="hl-item">
+          <div class="hl-bar"></div>
+          <div>
+            <div class="hl-title">AI Product Builder</div>
+            <div class="hl-desc">Shipped voice apps, interview platforms &amp; workflow automation in production.</div>
+          </div>
+        </div>
+
+        <div class="hl-item">
+          <div class="hl-bar"></div>
+          <div>
+            <div class="hl-title">150+ LeetCode</div>
+            <div class="hl-desc">Consistent DSA practice with strong algorithmic fundamentals.</div>
+          </div>
+        </div>
+
+        <div class="hl-item">
+          <div class="hl-bar"></div>
+          <div>
+            <div class="hl-title">50% Efficiency Gain</div>
+            <div class="hl-desc">Automated manual workflows at VTS using REST APIs and n8n.</div>
+          </div>
         </div>
       </div>
-      <hr class="ach-sep"/>
 
-      <div class="ach">
-        <div class="ach-dot">🔧</div>
-        <div class="ach-body">
-          <div class="ach-title">150+ LeetCode Problems</div>
-          <div class="ach-desc">Strong DSA foundation with consistent problem-solving practice.</div>
+      <!-- LANGUAGES -->
+      <div class="side-sec">
+        <div class="sec-title">Languages</div>
+        <div class="lang-item">
+          <span class="lang-name">English</span>
+          <div class="dots">
+            <div class="dot"></div><div class="dot"></div>
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+          </div>
+        </div>
+        <div class="lang-item">
+          <span class="lang-name">Hindi</span>
+          <div class="dots">
+            <div class="dot"></div><div class="dot"></div>
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+          </div>
+        </div>
+        <div class="lang-item">
+          <span class="lang-name">Gujarati</span>
+          <div class="dots">
+            <div class="dot"></div><div class="dot"></div>
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+          </div>
         </div>
       </div>
-      <hr class="ach-sep"/>
 
-      <div class="ach">
-        <div class="ach-dot">⭐</div>
-        <div class="ach-body">
-          <div class="ach-title">Shipped AI Products</div>
-          <div class="ach-desc">Voice-based apps, interview automation, and AI workflow systems in production.</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- LANGUAGES -->
-    <div class="sec">
-      <div class="sec-head">Languages</div>
-      <div class="lang-row">
-        <div><div class="lang-name">English</div><div class="lang-level">Native</div></div>
-        <div class="lang-pips"><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div></div>
-      </div>
-      <div class="lang-row">
-        <div><div class="lang-name">Hindi</div><div class="lang-level">Native</div></div>
-        <div class="lang-pips"><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div></div>
-      </div>
-      <div class="lang-row">
-        <div><div class="lang-name">Gujarati</div><div class="lang-level">Native</div></div>
-        <div class="lang-pips"><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div></div>
-      </div>
-    </div>
-
-  </aside>
-
+    </aside>
+  </div>
 </div>
 </body>
 </html>
